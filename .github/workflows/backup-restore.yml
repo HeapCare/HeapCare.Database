@@ -34,7 +34,11 @@ jobs:
         run: |
           bash -n scripts/backup-postgres.sh
           bash -n scripts/restore-postgres.sh
+          bash -n scripts/verify-postgres-backup.sh
           bash -n tests/backup-restore/verify.sh
+          bash -n tests/backup-restore/verify-local.sh
+      - name: Run non-destructive logical backup verifier tests
+        run: bash tests/backup-restore/verify-local.sh
       - name: Run PostgreSQL backup and restore verification in Docker
         run: |
           docker compose -f docker-compose.backup-test.yml up \

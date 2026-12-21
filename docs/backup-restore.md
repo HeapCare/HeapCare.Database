@@ -62,6 +62,16 @@ PGHOST=db.example.internal PGPORT=5432 PGUSER=compilecare_restore \
 
 The restore helper verifies the checksum and archive, rejects a target that is the source database or already exists, creates a new target database and restores in a single transaction. It never drops or overwrites an existing database. If restore fails, the newly created target remains for operator inspection; the transactional restore prevents a partial set of restored objects from being committed.
 
+Verify an existing logical archive without connecting to or restoring into any database:
+
+```bash
+bash scripts/verify-postgres-backup.sh /secure-backups/compilecare.dump
+```
+
+The verifier is read-only and non-destructive. It requires the archive, `compilecare.dump.sha256`, and `compilecare.dump.manifest` to be regular, non-symlinked files with owner-only permissions where the platform exposes file modes. It validates the exact SHA-256 sidecar record and archive filename, the four-record custom-format manifest including non-empty source database metadata, and `pg_restore --list`. It never invokes `psql`, `createdb`, `pg_dump`, or a database connection, and it does not create, overwrite or delete files or databases. It refuses missing or malformed sidecars, checksum mismatches, symlinked archive or sidecar inputs, archive/sidecar filename confusion, parent-directory path traversal and insufficiently restrictive permissions.
+
+This verification command is deliberately bounded: it is not encryption, an offsite-storage check, provider-managed backup, point-in-time recovery (PITR), or evidence of an approved Recovery Point Objective (RPO) or Recovery Time Objective (RTO). It checks the local archive and its metadata only; those controls require separately reviewed platform and operational procedures.
+
 ### Scope and limitations
 
 - This is a logical backup of one database, not a cluster-wide backup. Roles, role grants, server configuration and other global objects must be provisioned and backed up through separately reviewed procedures.
