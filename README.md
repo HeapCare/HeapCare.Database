@@ -17,6 +17,7 @@ HeapCare currently uses PostgreSQL with Npgsql and EF Core 10. The API does **no
 - [Database architecture and ownership](docs/architecture.md)
 - [Migration and release runbook](docs/migrations-and-release.md)
 - [Backup and restore runbook](docs/backup-restore.md)
+- [M37 Disaster recovery, encrypted offsite backup & PITR runbook](docs/dr-rpo-rto-runbook.md) — authenticated backup encryption (`backup-encrypted.sh`), JSON manifest schema (`backup-manifest.schema.json`), and non-destructive PITR rehearsal (`pitr-rehearsal.sh`).
 - [Production recovery plan and drill record](docs/production-recovery-drill-template.md) — provider-selection-neutral approval and evidence template for RPO/RTO, backup/PITR, key management and isolated restore drills.
 - [Operations and environment checklist](docs/operations-checklist.md)
 

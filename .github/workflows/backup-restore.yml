@@ -35,15 +35,22 @@ jobs:
           bash -n scripts/backup-postgres.sh
           bash -n scripts/restore-postgres.sh
           bash -n scripts/verify-postgres-backup.sh
+          bash -n scripts/backup-encrypted.sh
+          bash -n scripts/pitr-rehearsal.sh
           bash -n tests/backup-restore/verify.sh
           bash -n tests/backup-restore/verify-local.sh
+          bash -n tests/backup-restore/verify-encrypted-local.sh
+          bash -n tests/backup-restore/verify-encrypted-pg.sh
       - name: Run non-destructive logical backup verifier tests
-        run: bash tests/backup-restore/verify-local.sh
+        run: |
+          bash tests/backup-restore/verify-local.sh
+          bash tests/backup-restore/verify-encrypted-local.sh
       - name: Run PostgreSQL backup and restore verification in Docker
         run: |
           docker compose -f docker-compose.backup-test.yml up \
             --abort-on-container-exit \
             --exit-code-from verify
+          docker compose -f docker-compose.backup-test.yml run --rm verify-encrypted
       - name: Capture container logs on failure
         if: failure()
         run: docker compose -f docker-compose.backup-test.yml logs --no-color

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heapcare.internal/schemas/backup-manifest-1.0.json",
+  "title": "HeapCare PostgreSQL Backup Manifest",
+  "description": "Non-secret integrity, format, and key-metadata manifest for HeapCare PostgreSQL logical backups.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "format",
+    "compressed",
+    "encrypted",
+    "encryptionAlgorithm",
+    "keyId",
+    "database",
+    "createdAtUtc",
+    "sha256",
+    "sizeBytes",
+    "pgDumpVersion"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "format": {
+      "type": "string",
+      "enum": ["custom", "tar"]
+    },
+    "compressed": {
+      "type": "boolean"
+    },
+    "encrypted": {
+      "type": "boolean"
+    },
+    "encryptionAlgorithm": {
+      "type": "string",
+      "enum": ["AES-256-CBC-HMAC-SHA256-PBKDF2-600K", "none"]
+    },
+    "keyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._:/-]+$"
+    },
+    "database": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 63
+    },
+    "createdAtUtc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "plaintextSha256": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sizeBytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pgDumpVersion": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
