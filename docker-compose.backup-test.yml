@@ -26,3 +26,20 @@ services:
       PGPASSWORD: postgres
       PGDATABASE: postgres
     entrypoint: ["/bin/bash", "/workspace/tests/backup-restore/verify.sh"]
+
+  verify-encrypted:
+    image: postgres:16
+    profiles: ["encrypted"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace:ro
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: postgres
+    entrypoint: ["/bin/bash", "/workspace/tests/backup-restore/verify-encrypted-pg.sh"]

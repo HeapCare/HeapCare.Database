@@ -83,6 +83,8 @@ This verification command is deliberately bounded: it is not encryption, an offs
 
 The repository's `docker-compose.backup-test.yml` and `.github/workflows/backup-restore.yml` execute the backup, restore, checksum and overwrite-guard tests against an isolated PostgreSQL container.
 
+For M37 authenticated backup encryption (`scripts/backup-encrypted.sh`), JSON manifest schema (`docs/backup-manifest.schema.json`), non-destructive restore verification, and local WAL/PITR rehearsal (`scripts/pitr-rehearsal.sh`), see [the M37 DR, Encrypted Backup & PITR Runbook](dr-rpo-rto-runbook.md).
+
 
 ## Scheduled synthetic regression verification
 
